@@ -1,0 +1,9 @@
+[
+  {
+    "uuid": "9acf4a37-634f-4c86-a150-df9e739b03f7",
+    "age": 5,
+    "weight": 20.0,
+    "owner_name": "John",
+    "species": "COW"
+  }
+]
