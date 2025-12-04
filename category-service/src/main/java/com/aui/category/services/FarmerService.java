@@ -77,4 +77,19 @@ public class FarmerService {
              System.err.println("Failed to notify element-service about creation: " + e.getMessage());
         }
     }
+
+    @Transactional
+    public void update(UUID id, FarmerCreateUpdateDTO farmerDTO){
+        Farmer farmer = farmerRepository.findById(id).orElseThrow(() -> new NotFoundException("Farmer with id " + id + " not found"));
+        farmer.setName(farmerDTO.getName());
+        farmer.setAge(farmerDTO.getAge());
+        farmerRepository.save(farmer);
+
+        // Notify element-service
+        try {
+            restTemplate.put("http://localhost:8082/api/internal/farmers/" + farmer.getUuid(), farmerDTO);
+        } catch (Exception e) {
+            System.err.println("Failed to notify element-service about update: " + e.getMessage());
+        }
+    }
 }

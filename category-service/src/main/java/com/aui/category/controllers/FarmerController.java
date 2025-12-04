@@ -43,4 +43,10 @@ public class FarmerController {
         farmerService.save(farmerReadDTO);
         return ResponseEntity.ok().build();
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Void> updateFarmer(@PathVariable UUID id, @Valid @RequestBody FarmerCreateUpdateDTO farmerDTO){
+        farmerService.update(id, farmerDTO);
+        return ResponseEntity.ok().build();
+    }
 }

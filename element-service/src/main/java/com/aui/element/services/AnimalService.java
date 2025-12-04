@@ -79,4 +79,19 @@ public class AnimalService {
         }
         animalRepository.deleteById(id);
     }
+
+
+    public void update(UUID id, AnimalCreateUpdateDTO animalDTO){
+        Animal animal = animalRepository.findById(id).orElseThrow(() -> new NotFoundException("Animal with id " + id + " not found"));
+        Optional<Farmer> owner = farmerRepository.findByName(animalDTO.getOwnerName());
+        if(owner.isPresent()){
+            animal.setAge(animalDTO.getAge());
+            animal.setWeight(animalDTO.getWeight());
+            animal.setSpecies(Species.valueOf(animalDTO.getSpecies()));
+            animal.setOwner(owner.get());
+            animalRepository.save(animal);
+        } else {
+            throw new NotFoundException("Owner " + animalDTO.getOwnerName() + " not found");
+        }
+    }
 }

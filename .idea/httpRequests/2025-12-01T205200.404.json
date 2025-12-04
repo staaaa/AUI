@@ -1,7 +1,0 @@
-{
-  "status": 404,
-  "error": "Not Found",
-  "message": "No species found",
-  "timestamp": "2025-12-01T19:52:00.185832Z",
-  "path": "/api/animals/allSpecies"
-}

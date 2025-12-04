@@ -29,6 +29,11 @@ public class AnimalController {
         return ResponseEntity.ok(animalService.findAnimalByOwner(name));
     }
 
+    @GetMapping("/id/{id}")
+    public ResponseEntity<AnimalReadDTO> getAnimalById(@PathVariable UUID id) {
+        return ResponseEntity.ok(animalService.findAnimalById(id));
+    }
+
     @GetMapping("/allSpecies")
     public ResponseEntity<List<Species>> getAllSpecies() {
         return ResponseEntity.ok(animalService.findAllSpecies());
@@ -43,6 +48,12 @@ public class AnimalController {
     @DeleteMapping("/dropAnimal")
     public ResponseEntity<Void> dropAnimal(@RequestBody UUID animalUUID) {
         animalService.deleteAnimal(animalUUID);
+        return ResponseEntity.ok().build();
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Void> updateAnimal(@PathVariable UUID id, @Valid @RequestBody AnimalCreateUpdateDTO animalDTO) {
+        animalService.update(id, animalDTO);
         return ResponseEntity.ok().build();
     }
 }
