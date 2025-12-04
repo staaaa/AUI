@@ -1,0 +1,23 @@
+<div class="container">
+  <h2>{{ isEditMode ? 'Edit Element' : 'Add New Element' }}</h2>
+  <form [formGroup]="elementForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="species">Species:</label>
+      <select id="species" formControlName="species">
+        <option *ngFor="let s of speciesOptions" [value]="s">{{ s }}</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="age">Age:</label>
+      <input id="age" type="number" formControlName="age">
+    </div>
+    <div class="form-group">
+      <label for="weight">Weight:</label>
+      <input id="weight" type="number" formControlName="weight">
+    </div>
+    <div class="actions">
+      <button type="submit" [disabled]="!elementForm.valid" class="button">Save</button>
+      <a [routerLink]="['/categories', categoryId]" class="button cancel">Cancel</a>
+    </div>
+  </form>
+</div>

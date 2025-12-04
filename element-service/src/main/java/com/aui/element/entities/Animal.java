@@ -25,9 +25,8 @@ public class Animal implements Comparable<Animal>{
     @Column(name="age")
     private int age;
 
-    @ManyToOne
-    @JoinColumn(name="farmer")
-    private Farmer owner;
+    @Column(name="farmer_name")
+    private String farmerName;
 
     @Override
     public String toString() {
@@ -38,7 +37,7 @@ public class Animal implements Comparable<Animal>{
         builder.append(", ");
         builder.append(this.age);
         builder.append(", ");
-        builder.append(this.owner.getName());
+        builder.append(this.farmerName);
         return builder.toString();
     }
 
@@ -56,6 +55,6 @@ public class Animal implements Comparable<Animal>{
 
     @Override
     public int hashCode() {
-        return Objects.hash(species, weight, age, owner);
+        return Objects.hash(species, weight, age, farmerName);
     }
 }

@@ -21,7 +21,7 @@ public class AnimalReadDTO implements Serializable, Comparable<AnimalReadDTO> {
     private String species;
 
     public static AnimalReadDTO from(Animal a) {
-        return new AnimalReadDTO(a.getUuid(),a.getAge(), a.getWeight(), a.getOwner().getName(), a.getSpecies().toString());
+        return new AnimalReadDTO(a.getUuid(),a.getAge(), a.getWeight(), a.getFarmerName(), a.getSpecies().toString());
     }
 
     @Override

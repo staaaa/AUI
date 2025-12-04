@@ -45,9 +45,15 @@ public class AnimalController {
         return ResponseEntity.ok().build();
     }
 
-    @DeleteMapping("/dropAnimal")
-    public ResponseEntity<Void> dropAnimal(@RequestBody UUID animalUUID) {
-        animalService.deleteAnimal(animalUUID);
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> dropAnimal(@PathVariable UUID id) {
+        animalService.deleteAnimal(id);
+        return ResponseEntity.ok().build();
+    }
+
+    @DeleteMapping("/owner/{OwnerName}")
+    public ResponseEntity<Void> deleteAnimal(@PathVariable String OwnerName) {
+        animalService.deleteAllAnimalsWithOwner(OwnerName);
         return ResponseEntity.ok().build();
     }
 

@@ -34,7 +34,7 @@ public class AnimalCreateUpdateDTO implements Serializable, Comparable<AnimalCre
     private String ownerName;
 
     public static AnimalCreateUpdateDTO from(Animal a) {
-        return new AnimalCreateUpdateDTO(a.getAge(),a.getWeight(),a.getSpecies().toString(),a.getOwner().getName());
+        return new AnimalCreateUpdateDTO(a.getAge(),a.getWeight(),a.getSpecies().toString(),a.getFarmerName());
     }
 
     @Override

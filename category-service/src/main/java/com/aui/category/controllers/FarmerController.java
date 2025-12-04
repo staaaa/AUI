@@ -32,8 +32,8 @@ public class FarmerController {
         return ResponseEntity.ok(farmerService.findByName(name));
     }
 
-    @DeleteMapping("/dropFarmer")
-    public ResponseEntity<Void> deleteFarmer(@RequestBody UUID id){
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteFarmer(@PathVariable UUID id){
         farmerService.deleteById(id);
         return ResponseEntity.ok().build();
     }

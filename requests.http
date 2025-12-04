@@ -37,7 +37,7 @@ GET http://localhost:8080/api/farmers/id=81ce8844-9105-460b-b029-ca2e8b75d617
 Accept: application/json
 
 ### Get farmer by name
-GET http://localhost:8080/api/farmers/name=John
+GET http://localhost:8080/api/farmers/name=jan
 Accept: application/json
 
 ### Add new farmer

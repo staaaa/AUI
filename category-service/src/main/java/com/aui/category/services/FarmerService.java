@@ -26,9 +26,6 @@ public class FarmerService {
 
     public List<FarmerReadDTO> findAll(){
         List<FarmerReadDTO> list = farmerRepository.findAll().stream().map(FarmerReadDTO::from).collect(Collectors.toList());
-        if(list.isEmpty()){
-            throw new NotFoundException("Farmers not found");
-        }
         return list;
     }
 
@@ -53,10 +50,11 @@ public class FarmerService {
         if(!farmerRepository.existsById(id)){
             throw new NotFoundException("Farmer with id " + id + " not found");
         }
+        String ownerName = farmerRepository.findById(id).get().getName();
         farmerRepository.deleteById(id);
         // Notify element-service
         try {
-            restTemplate.delete("http://localhost:8082/api/internal/farmers/" + id);
+            restTemplate.delete("http://localhost:8082/api/animals/owner/" + ownerName);
         } catch (Exception e) {
             System.err.println("Failed to notify element-service about deletion: " + e.getMessage());
         }

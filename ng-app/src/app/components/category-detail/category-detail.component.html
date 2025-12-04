@@ -1,0 +1,63 @@
+<div class="container" *ngIf="category">
+  <h2>Farmer Details</h2>
+  <div class="details">
+    <p><strong>Name:</strong> {{ category.name }}</p>
+    <p><strong>Age:</strong> {{ category.age }}</p>
+  </div>
+
+  <h3>Animals</h3>
+  <a
+    [routerLink]="['/categories', category.uuid, 'elements', 'add']"
+    class="button"
+    >Add New Animal</a
+  >
+
+  <table border="1" cellpadding="5" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Species</th>
+        <th>Weight</th>
+        <th>Age</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let element of elements">
+        <td>
+          <a
+            [routerLink]="[
+              '/categories',
+              category.uuid,
+              'elements',
+              element.uuid
+            ]"
+            >{{ element.species }}</a
+          >
+        </td>
+        <td>{{ element.weight }}</td>
+        <td>{{ element.age }}</td>
+        <td>
+          <a
+            [routerLink]="[
+              '/categories',
+              category.uuid,
+              'elements',
+              element.uuid,
+              'edit'
+            ]"
+            class="button small"
+            >Edit</a
+          >
+          <button
+            (click)="deleteElement(element.uuid)"
+            class="button small delete"
+          >
+            Delete
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <a routerLink="/categories" class="button back">Back to Farmers</a>
+</div>

@@ -13,15 +13,8 @@ import java.util.UUID;
 
 @Repository
 public interface AnimalRepository extends JpaRepository<Animal, UUID> {
-    List<Animal> findByOwnerUuid(UUID owner);
+    List<Animal> findByFarmerName(String farmerName);
 
     @Query("select distinct a.species from Animal a")
     List<Species> findAllSpecies();
-
-    @Query("select a from Animal a where a.owner.name = :ownerName")
-    List<Animal> findByOwnerName(@Param("ownerName") String ownerName);
-
-    @Modifying
-    @Query("delete from Animal a where a.owner.uuid = :owner")
-    void deleteByOwnerUuid(@Param("owner") UUID owner);
 }

@@ -1,0 +1,104 @@
+body {
+  font-family: "Times New Roman", Times, serif;
+  background-color: #c0c0c0;
+  color: #000;
+  margin: 20px;
+}
+
+h1,
+h2,
+h3 {
+  border-bottom: 2px solid #000;
+  padding-bottom: 5px;
+}
+
+a {
+  color: #0000ff;
+  text-decoration: underline;
+}
+
+a:visited {
+  color: #800080;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  border: 2px solid #000;
+  margin-bottom: 20px;
+}
+
+th,
+td {
+  border: 1px solid #000;
+  padding: 5px;
+  text-align: left;
+}
+
+th {
+  background-color: #e0e0e0;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  background-color: #fff;
+  border: 2px solid #000;
+  padding: 20px;
+  box-shadow: 5px 5px 0px #808080;
+}
+
+.button {
+  display: inline-block;
+  background-color: #e0e0e0;
+  border: 2px outset #fff;
+  border-right-color: #404040;
+  border-bottom-color: #404040;
+  color: #000;
+  text-decoration: none;
+  padding: 2px 10px;
+  margin: 5px 0;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.button:active {
+  border: 2px inset #fff;
+  border-right-color: #404040;
+  border-bottom-color: #404040;
+}
+
+.button.small {
+  font-size: 12px;
+  padding: 1px 5px;
+}
+
+.button.delete {
+  color: red;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+}
+
+input,
+select {
+  border: 2px inset #e0e0e0;
+  padding: 2px;
+  width: 100%;
+  max-width: 300px;
+}
+
+.actions {
+  margin-top: 20px;
+}
+
+.actions .button {
+  margin-right: 10px;
+}

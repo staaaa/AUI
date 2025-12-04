@@ -23,8 +23,6 @@ public class Farmer implements Comparable<Farmer> {
     @Column(name="age")
     private int age;
 
-    // Removed animals list as this service only manages categories
-
     //Text representation
     @Override
     public String toString() {

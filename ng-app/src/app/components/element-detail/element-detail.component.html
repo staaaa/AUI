@@ -1,0 +1,26 @@
+<div class="container" *ngIf="element">
+  <h2>Element Details</h2>
+  <div class="details">
+    <p><strong>Species:</strong> {{ element.species }}</p>
+    <p><strong>Age:</strong> {{ element.age }}</p>
+    <p><strong>Weight:</strong> {{ element.weight }}</p>
+    <p><strong>Owner:</strong> {{ element.owner_name }}</p>
+  </div>
+
+  <div class="actions">
+    <a
+      [routerLink]="[
+        '/categories',
+        categoryId,
+        'elements',
+        element.uuid,
+        'edit'
+      ]"
+      class="button"
+      >Edit</a
+    >
+    <a [routerLink]="['/categories', categoryId]" class="button back"
+      >Back to Animals</a
+    >
+  </div>
+</div>
