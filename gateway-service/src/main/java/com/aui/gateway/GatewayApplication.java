@@ -1,5 +1,6 @@
 package com.aui.gateway;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.gateway.route.RouteLocator;
@@ -11,14 +12,29 @@ public class GatewayApplication {
     public static void main(String[] args) {
         SpringApplication.run(GatewayApplication.class, args);
     }
-
     @Bean
-    public RouteLocator customRouteLocator(RouteLocatorBuilder builder) {
-        return builder.routes()
-                .route("category_service", r -> r.path("/api/farmers/**")
-                        .uri("http://localhost:8081"))
-                .route("element_service", r -> r.path("/api/animals/**")
-                        .uri("http://localhost:8082"))
+    public RouteLocator routeLocator(
+            RouteLocatorBuilder builder,
+            @Value("${elements.uri}") String elementsUri,
+            @Value("${category.uri}") String categoryUri,
+            @Value("${host.uri}") String hostUri
+    ) {
+        return builder
+                .routes()
+                .route("category_service", route -> route
+                        .path(
+                                "/api/farmers/**",
+                                "/api/farmers"
+                        )
+                        .uri(categoryUri)
+                )
+                .route("element_service", route -> route
+                        .path(
+                                "/api/animals",
+                                "/api/animals/**"
+                        )
+                        .uri(elementsUri)
+                )
                 .build();
     }
 }

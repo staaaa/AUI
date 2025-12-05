@@ -6,6 +6,7 @@ import com.aui.category.entities.Farmer;
 import com.aui.category.exceptionHandlers.NotFoundException;
 import com.aui.category.repositories.FarmerRepository;
 import jakarta.transaction.Transactional;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.boot.web.client.RestTemplateBuilder;
@@ -19,14 +20,16 @@ public class FarmerService {
     private final FarmerRepository farmerRepository;
     private final RestTemplate restTemplate;
 
+    @Value("${elements.uri}")
+    String uri;
+
     public FarmerService(FarmerRepository farmerRepository, RestTemplateBuilder builder) {
         this.farmerRepository = farmerRepository;
         this.restTemplate = builder.build();
     }
 
     public List<FarmerReadDTO> findAll(){
-        List<FarmerReadDTO> list = farmerRepository.findAll().stream().map(FarmerReadDTO::from).collect(Collectors.toList());
-        return list;
+        return farmerRepository.findAll().stream().map(FarmerReadDTO::from).collect(Collectors.toList());
     }
 
     public FarmerReadDTO findById(UUID id){
@@ -54,7 +57,7 @@ public class FarmerService {
         farmerRepository.deleteById(id);
         // Notify element-service
         try {
-            restTemplate.delete("http://localhost:8082/api/animals/owner/" + ownerName);
+            restTemplate.delete(uri + "/api/animals/owner/" + ownerName);
         } catch (Exception e) {
             System.err.println("Failed to notify element-service about deletion: " + e.getMessage());
         }
@@ -67,13 +70,6 @@ public class FarmerService {
                 .name(farmerDTO.getName())
                 .build();
         farmerRepository.save(farmer);
-        
-        // Notify element-service
-        try {
-            restTemplate.put("http://localhost:8082/api/internal/farmers/" + farmer.getUuid(), farmerDTO);
-        } catch (Exception e) {
-             System.err.println("Failed to notify element-service about creation: " + e.getMessage());
-        }
     }
 
     @Transactional
@@ -82,12 +78,5 @@ public class FarmerService {
         farmer.setName(farmerDTO.getName());
         farmer.setAge(farmerDTO.getAge());
         farmerRepository.save(farmer);
-
-        // Notify element-service
-        try {
-            restTemplate.put("http://localhost:8082/api/internal/farmers/" + farmer.getUuid(), farmerDTO);
-        } catch (Exception e) {
-            System.err.println("Failed to notify element-service about update: " + e.getMessage());
-        }
     }
 }
